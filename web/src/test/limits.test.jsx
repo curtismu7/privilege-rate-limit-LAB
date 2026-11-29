@@ -18,6 +18,14 @@ describe("Rate limits page", () => {
     expect(screen.getByTestId("run-builder")).toBeInTheDocument();
   });
 
+  it("the default page names the customer in its intro; a non-airline pack shows its own brand", async () => {
+    const user = await h.mount({ page: "limits" });
+    expect(screen.getByTestId("head-intro")).toHaveTextContent(/^AirGuard Airlines puts its LLM key, MCP app and A2A app behind a Privilege gateway\./);
+    await user.selectOptions(screen.getByTestId("vertical-select"), "finance");
+    await waitFor(() => expect(screen.getByTestId("head-intro")).toHaveTextContent(/^Fabrikam Bank puts its/));
+    expect(screen.getByTestId("head-intro")).not.toHaveTextContent("AirGuard");
+  });
+
   // The verdict on the page must equal the engine's own: PASS for a scenario whose expected results all hold, and the numbers shown are the expected ones.
   for (const sc of SCENARIOS) {
     it(`scenario ${sc.id}: the verdict is PASS, every expected result is listed as holding, and the totals shown equal the expected ones`, async () => {
