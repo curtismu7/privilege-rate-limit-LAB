@@ -24,7 +24,7 @@ export const PAGES = [
 ];
 // The Real-or-mock modal's lines (it replaces the old simulation banner). The server still sends its own `banner` in /api/info and /api/scenarios (server tests pin it); the page no longer reads it.
 export const MODE_LINES = {
-  mock: "Everything here is simulated: rate limits run on a lab clock in this app, with no gateway, no Redis, no LLM provider, no real traffic and no network call. Only what the 2026-11-21 release notes say is sourced; everything else (units, what a client receives, Redis outage behaviour) is this lab's own model and UNVERIFIED.",
+  mock: "Everything here is simulated: rate limits run on a lab clock, with no gateway, Redis, LLM provider, real traffic or network call. Only what the 2026-11-21 release notes say is sourced; the rest (units, what a client receives, Redis outage behaviour) is this lab's own model and UNVERIFIED.",
   real: "Real is one read-only look at a tenant running the 2026-11-21 release, owner-run, and it is not built yet. Everything else on this page stays this lab's own model and UNVERIFIED.",
 };
 const PAGE_INTRO = {
