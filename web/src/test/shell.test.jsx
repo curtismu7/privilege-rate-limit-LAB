@@ -21,14 +21,14 @@ describe("the shell: mode modal, Mock/Real, presenter, talk track, Reset, themes
     }
   });
 
-  it("the modal is there even before the server answers, and when it cannot (an unreachable server reads MOCK)", async () => {
+  it("no MOCK or REAL label when the server cannot answer (the mode is not known), and the page names the failure", async () => {
     h.lab = await (await import("./harness.js")).startLab({ overrides: { "/api/info": () => jsonResponse(500, { error: "internal_error", message: "boom" }) } });
     const { render } = await import("@testing-library/react");
     const App = (await import("../App.jsx")).default;
     render(<App />);
-    expect(await screen.findByTestId("mode-modal")).toHaveAttribute("data-mode", "mock");
     expect(await screen.findByTestId("load-error")).toHaveTextContent(/Could not load the lab/);
     expect(screen.getByTestId("retry")).toBeInTheDocument();
+    expect(screen.queryByTestId("mode-modal")).toBeNull();
   });
 
   it("the header shows the mode, the Mock/Real toggle has Real DISABLED with the server's plain reason, and Mock is pressed", async () => {

@@ -41,11 +41,11 @@ describe("Real-or-mock modal", () => {
     expect(document.body.textContent).not.toContain(info.banner);
   });
 
-  it("MOCK first and REAL after /api/info answers Real (held on a promise), even though MOCK was not dismissed", async () => {
+  it("no modal while /api/info is in flight (held on a promise), then REAL when it answers Real: a Real lab never flashes MOCK", async () => {
     let release; const hold = new Promise((r) => { release = r; });
     const mounted = h.mount({ modal: true, overrides: realInfo(hold) });
-    await screen.findByTestId("mode-modal");
-    expect(screen.getByTestId("mode-modal")).toHaveAttribute("data-mode", "mock");
+    await screen.findByRole("navigation", { name: "Lab sections" });
+    expect(screen.queryByTestId("mode-modal")).toBeNull();
     release();
     await mounted;
     await waitFor(() => expect(screen.getByTestId("mode-modal")).toHaveAttribute("data-mode", "real"));
