@@ -128,7 +128,7 @@ export default function App() {
           </p>
         )}
         <p className={resetMsg ? "reset-note" : "sr-only"} role="status" aria-live="polite" data-testid="reset-note">{resetMsg}</p>
-        {!presenter && <div className="page-head"><p className="head__intro" data-testid="head-intro">{PAGE_INTRO[page]}</p></div>}
+        {!presenter && <div className="page-head"><p className="head__intro" data-testid="head-intro">{page === "limits" && story?.cast?.castBrand ? `${visible(story.cast.castBrand)} puts its LLM key, MCP app and A2A app behind a Privilege gateway. ${PAGE_INTRO.limits}` : PAGE_INTRO[page]}</p></div>}
         {presenter && <PresenterSay say={say} />}
         <div id={`panel-${page}`}>
           {lab.error && !story ? (
