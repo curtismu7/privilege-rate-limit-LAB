@@ -70,7 +70,7 @@ test('non-root, read-only, no capabilities, no new privileges, a tmpfs for /tmp'
 
 test('no secret anywhere: the environment block holds only non-secret settings, the Dockerfile sets none, the build context excludes them', () => {
   const keys = block('environment').map((l) => l.trim()).filter((l) => l && !l.startsWith('#')).map((l) => l.split(':')[0]);
-  assert.deepEqual(keys.sort(), ['CUSTOMER_CONFIG', 'LAB_ALLOWED_HOSTS', 'PORT', 'PRL_BIND']);
+  assert.deepEqual(keys.sort(), ['CUSTOMER_CONFIG', 'LAB_ALLOWED_HOSTS', 'PORT', 'PRL_BIND', 'SHELF_URL']);
   assert.ok(!/env_file|secrets/.test(uncommented('docker-compose.yml')), 'Mock only: no env_file and no secrets mount');
   assert.ok(!/PRIVATE KEY|\.pem|\.env|secrets|ARG /i.test(uncommented('Dockerfile')));
   const ignore = here('.dockerignore').split('\n');

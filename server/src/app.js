@@ -10,6 +10,7 @@ import { allPassed } from './doctor.js';
 import { ENGINE_NAMES } from './engines.js';
 import { LabError } from './errors.js';
 import { createHealth } from './health.js';
+import { mountShelfRoute } from './shelfLink.js';
 import { runLoad } from './load.js';
 import { jsonWritesOnly, makeHostCheck, sameOriginWrites } from './safety.js';
 import { SCENARIOS, describeScenarios, findScenario, runScenario } from './scenarios.js';
@@ -37,6 +38,10 @@ export function createApp({ env = process.env, runChecks = () => defaultChecks(e
 
   const health = createHealth({ demoId: 'privilege-rate-limit-lab', demoName: 'Privilege Rate Limit LAB', version, runChecks, allPassed, mockOnly: () => true });
   app.use('/api/health', health.router);
+  // GET /api/shelf: the Demo Shelf URL for the header's Shelf link (shared/shelf-link-server; SHELF_URL, null when unset).
+  const shelf = express.Router();
+  mountShelfRoute(shelf, { env });
+  app.use('/api', shelf);
 
   // Rule 13: every API call belongs to a workspace (X-Workspace, default "default"); an id that looks like a credential is refused, never echoed.
   app.use('/api', (req, res, next) => {
