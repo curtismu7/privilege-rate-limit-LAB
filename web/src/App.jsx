@@ -4,11 +4,12 @@ import TalkTrackDialog from "./talk-track/TalkTrackDialog.jsx";
 import AboutDialog from "./about/AboutDialog.jsx";
 import ModeModal from "./mode-modal/ModeModal.jsx";
 import ModeToggle from "./components/ModeToggle.jsx";
+import ShelfLink from "./components/ShelfLink.jsx";
 import PresenterSay from "./components/PresenterSay.jsx";
 import useLab from "./hooks/useLab";
 import { clearScenarioHash } from "./hashNav.js";
 import { visible } from "./safeText";
-import { onWorkspaceForgotten } from "./workspace.js";
+import { onWorkspaceForgotten, workspaceId } from "./workspace.js";
 import RateLimitsPage from "./pages/RateLimitsPage.jsx";
 import DiagramPage from "./pages/DiagramPage.jsx";
 import ObservabilityPage from "./pages/ObservabilityPage.jsx";
@@ -110,7 +111,9 @@ export default function App() {
           onVersion={() => setAboutOpen((v) => !v)}
           onReset={reset}
           extra={<ModeToggle source={source || "mock"} info={info} onSwitch={lab.switchMode} />}
-        />
+        >
+          <ShelfLink headers={{ "x-workspace": workspaceId() }} />
+        </TopMenu>
       </header>
       <main className="page">
         {info && info.realAvailable === false && <p className="muted" data-testid="real-reason">Real is off: {info.realReason}</p>}
