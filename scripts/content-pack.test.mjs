@@ -29,7 +29,7 @@ test('every scenario has a story and a try-it card', () => {
 test('the pack describes the real pages: a route card for every page of the web shell, and the diagram by name', () => {
   const app = fs.readFileSync(new URL('web/src/App.jsx', root), 'utf8');
   const ids = [...app.matchAll(/\{ id: "([a-z]+)", label: "[^"]+", View:/g)].map((m) => m[1]);
-  assert.deepEqual(ids, ['limits', 'diagram', 'observability', 'stories', 'unverified']);
+  assert.deepEqual(ids, ['limits', 'real', 'diagram', 'observability', 'stories', 'unverified']);
   const hrefs = new Set(buildPack().cards.filter((c) => c.action.type === 'route').map((c) => c.action.href));
   for (const id of ids) assert.ok(hrefs.has(`/#${id}`), `a card routes to /#${id}`);
   assert.deepEqual(buildPack().diagrams.map((d) => d.id), DIAGRAM_NAMES);

@@ -58,10 +58,11 @@ test('rule 13: the page keeps the workspace rule in step with the server (a tabl
   assert.equal(validWorkspaceId('default'), true); assert.equal(validWorkspaceId('sk-live-abc'), false);
 });
 
-test('the README declares the tier, says Mock only and the provisional port, and names the open question and the missing detector', () => {
+test('the README declares the tier, offline Mock and bounded Real, the provisional port, and the open question and missing detector', () => {
   const r = read('README.md');
   assert.match(r, /\*\*Tier: Demo\.\*\*/);
-  assert.match(r, /PROVISIONAL/); assert.match(r, /Mock only/);
+  assert.match(r, /PROVISIONAL/); assert.match(r, /In Mock there is no gateway/);
+  assert.match(r, /PRL_LLM_VIRTUAL_KEY/); assert.match(r, /rate_limited_observed/); assert.match(r, /Reset does not clear these caps/);
   assert.match(r, /fallback/i); assert.match(r, /baseline-jump/i);
   assert.match(r, /demo-health\/1|api\/health/);
 });

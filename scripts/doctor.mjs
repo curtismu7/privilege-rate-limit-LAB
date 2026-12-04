@@ -32,7 +32,9 @@ try {
     const info = await (await fetch(`${base}/api/info`)).json();
     report(info.source === 'mock' && info.realAvailable === false ? 'pass' : 'fail', 'http-info', 'mock, Real not available');
     const live = await post('/api/mode', { source: 'live' });
-    report(live.status === 409 ? 'pass' : 'fail', 'http-mode', `a switch to live is refused (${live.status})`);
+    report(live.status === 400 && live.json.error === 'PRL_BAD_SOURCE' ? 'pass' : 'fail', 'http-mode', `an unknown mode is refused (${live.status})`);
+    const real = await post('/api/mode', { source: 'real' });
+    report(real.status === 409 && real.json.error === 'PRL_REAL_NOT_AVAILABLE' ? 'pass' : 'fail', 'http-real-unavailable', `unconfigured Real is refused (${real.status})`);
     for (const sc of SCENARIOS) {
       const r = await post(`/api/scenario/${sc.id}`);
       report(r.status === 200 && r.json.ok ? 'pass' : 'fail', `http-scenario:${sc.id}`, `${r.json.checks?.length ?? 0} expected results through the API`);

@@ -11,7 +11,7 @@
       "composeFile": "privilege-rate-limit-LAB/docker-compose.yml",
       "composeOverlays": [],
       "pingProducts": [],
-      "notes": "Port 7837 and catalog id D000 are PROVISIONAL placeholders: the owner assigns the real ones at the shelf registry step. Host-run: npm start (port 7837). Docker: docker compose up --build -d (published on 127.0.0.1 only). Mock only; makes zero outbound calls.",
+      "notes": "Port 7837 and catalog id D000 are PROVISIONAL placeholders: the owner assigns the real ones at the shelf registry step. Host-run: npm start (port 7837). Docker: docker compose up --build -d (published on 127.0.0.1 only). Mock makes zero outbound calls. Real is available only when the owner configures a Privilege LLM gateway and key in this lab's environment; it sends a bounded profile and reports actual responses, not internal decisions.",
       "repo": "https://github.com/curtismu7/privilege-rate-limit-LAB",
       "catalogId": "D000",
       "alsoCatalogIds": [],

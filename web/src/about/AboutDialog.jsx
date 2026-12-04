@@ -13,7 +13,7 @@ export default function AboutDialog({ isOpen, onClose, info, version }) {
     <FloatingDialog isOpen={isOpen} onClose={onClose} title="About this lab" ariaLabel="About this lab" defaultWidth={430} defaultHeight={null} placement="right" storageKey="about-dialog" singletonKey="about" noBackdrop testId="about-dialog">
       <div className="about">
         <h2>Privilege Rate Limit LAB {visible(version || "")}</h2>
-        <p>A Demo-tier lab. Mock only: refilling bucket, in-flight cap, shared limit and app-wide caps run on a lab clock. Nothing leaves this machine.</p>
+        <p>A Demo-tier lab. Mock: refilling bucket, in-flight cap, shared limit and app-wide caps run on a lab clock and nothing leaves the machine. Real sends a bounded measurement only to the configured Privilege LLM gateway; it reports observed replies, not internal rate-limit decisions.</p>
         <p><strong>From the 2026-11-21 release notes:</strong></p>
         <ul>{says.map((x) => <li key={x.id}>{visible(x.text)}</li>)}</ul>
         <p>Everything else is this lab's own model and UNVERIFIED. <a href="#unverified" onClick={onClose}>See the Limits and UNVERIFIED page</a>.</p>

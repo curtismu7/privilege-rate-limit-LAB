@@ -51,7 +51,7 @@ describe("the shell: mode modal, Mock/Real, presenter, talk track, Reset, themes
     expect(h.lab.calls.length).toBe(before); // not even a GET
     expect(screen.getByTestId("verdict")).toBeInTheDocument();
     expect(h.lab.calls.some((c) => c.path === "/api/mode")).toBe(false);
-    expect((await h.lab.post("/api/mode", { source: "real" })).error).toBe("real_not_available"); // the server still refuses Real
+    expect((await h.lab.post("/api/mode", { source: "real" })).error).toBe("PRL_REAL_NOT_AVAILABLE"); // the server still refuses Real
   });
 
   it("a forced 409 on the toggle shows the server's message in the page", async () => {

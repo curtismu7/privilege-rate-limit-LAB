@@ -29,5 +29,5 @@ export const OPEN_QUESTIONS = [
 
 export const NOT_BUILT = [
   { id: 'baseline-jump-detector', text: 'A baseline-jump (spike) detector is not built: it is not in the release notes.' },
-  { id: 'real-mode', text: 'Real mode is not built: it needs a tenant running the 2026-11-21 release and an owner-run, read-only read.' },
+  { id: 'live-compatibility', text: 'Live gateway compatibility is not verified until an owner-run measurement against a configured Privilege tenant; loopback tests are not tenant evidence.' },
 ];

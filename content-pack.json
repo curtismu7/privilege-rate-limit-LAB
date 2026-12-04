@@ -13,7 +13,8 @@
       "privilege",
       "rate-limit",
       "ai-gateway",
-      "simulated"
+      "simulated",
+      "observed-response"
     ]
   },
   "glossary": [
@@ -198,6 +199,20 @@
       ]
     },
     {
+      "id": "page-real",
+      "label": "Real gateway: a bounded traffic measurement",
+      "description": "With an owner-configured gateway, a small serial, burst or concurrent profile records actual responses. A 429 is rate_limited_observed; its origin and any Redis or bucket behavior remain unknown. Responses are not logs.",
+      "group": "try-it",
+      "action": {
+        "type": "route",
+        "href": "/#real"
+      },
+      "terms": [
+        "refusal-shape",
+        "open-question"
+      ]
+    },
+    {
       "id": "page-diagram",
       "label": "Diagram",
       "description": "The rate-limit path, loaded by name from diagram-studio data: movable boxes, Simulate, speed and Reset.",
@@ -214,7 +229,7 @@
     {
       "id": "page-observability",
       "label": "What this run left behind",
-      "description": "The log and audit rows of the latest run by layer, every one tagged simulated; a layer the lab never touched says not logged.",
+      "description": "The log and audit rows of the latest run by layer: simulated rows for Mock and response rows for actual Real gateway replies; a layer the lab never touched says not logged.",
       "group": "concept",
       "action": {
         "type": "route",
