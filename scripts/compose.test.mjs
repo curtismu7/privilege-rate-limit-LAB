@@ -68,10 +68,14 @@ test('non-root, read-only, no capabilities, no new privileges, a tmpfs for /tmp'
   assert.match(here('Dockerfile'), /^USER node$/m);
 });
 
-test('no secret anywhere: the environment block holds only non-secret settings, the Dockerfile sets none, the build context excludes them', () => {
+test('the key is supplied only through a Compose variable, never baked into the image or a committed env file', () => {
+  const c = uncommented('docker-compose.yml');
   const keys = block('environment').map((l) => l.trim()).filter((l) => l && !l.startsWith('#')).map((l) => l.split(':')[0]);
-  assert.deepEqual(keys.sort(), ['CUSTOMER_CONFIG', 'LAB_ALLOWED_HOSTS', 'PORT', 'PRL_BIND', 'SHELF_URL']);
-  assert.ok(!/env_file|secrets/.test(uncommented('docker-compose.yml')), 'Mock only: no env_file and no secrets mount');
+  assert.deepEqual(keys.sort(), ['CUSTOMER_CONFIG', 'LAB_ALLOWED_HOSTS', 'PORT', 'PRL_BIND', 'PRL_LLM_GATEWAY_URL', 'PRL_LLM_MODEL', 'PRL_LLM_VIRTUAL_KEY', 'SHELF_URL']);
+  assert.match(c, /PRL_LLM_GATEWAY_URL: \$\{PRL_LLM_GATEWAY_URL:-\}/);
+  assert.match(c, /PRL_LLM_VIRTUAL_KEY: \$\{PRL_LLM_VIRTUAL_KEY:-\}/);
+  assert.match(c, /PRL_LLM_MODEL: \$\{PRL_LLM_MODEL:-\}/);
+  assert.ok(!/env_file|secrets/.test(uncommented('docker-compose.yml')), 'no env_file or secrets mount; Compose reads the lab environment for these variables');
   assert.ok(!/PRIVATE KEY|\.pem|\.env|secrets|ARG /i.test(uncommented('Dockerfile')));
   const ignore = here('.dockerignore').split('\n');
   for (const p of ['.env', '.env.*', 'secrets', '*.pem', '*.key', '.git', 'customer.config.json', 'config']) assert.ok(ignore.includes(p), `.dockerignore excludes ${p}`);

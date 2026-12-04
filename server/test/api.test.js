@@ -41,7 +41,7 @@ test('GET /api/info: mock, Real not available with a plain reason, banner says U
   assert.equal(j.source, 'mock');
   assert.equal(j.mode, 'mock');
   assert.equal(j.realAvailable, false);
-  assert.match(j.realReason, /not built yet/);
+  assert.match(j.realReason, /PRL_LLM_GATEWAY_URL/);
   assert.match(j.banner, /UNVERIFIED/);
   assert.match(j.openQuestion, /no opinion/i);
   assert.deepEqual(j.scenarios, SCENARIOS.map((s) => s.id));
@@ -49,12 +49,12 @@ test('GET /api/info: mock, Real not available with a plain reason, banner says U
 
 test('POST /api/mode: mock is fine, real and live are refused with a plain message, anything else is a 400', async () => {
   assert.equal((await post('/api/mode', { source: 'mock' })).status, 200);
-  for (const source of ['real', 'live']) {
+  for (const source of ['real']) {
     const r = await post('/api/mode', { source });
     assert.equal(r.status, 409);
     const j = await r.json();
-    assert.equal(j.error, 'real_not_available');
-    assert.match(j.message, /not built yet/);
+    assert.equal(j.error, 'PRL_REAL_NOT_AVAILABLE');
+    assert.match(j.message, /PRL_LLM_GATEWAY_URL/);
   }
   for (const body of [{}, { source: 'moon' }, { source: 5 }, { source: 'mock', x: 1 }, [], 'x']) assert.equal((await post('/api/mode', body)).status, 400, JSON.stringify(body));
 });

@@ -38,8 +38,9 @@ test('no AI attribution in any file', () => {
   assert.deepEqual(hits, []);
 });
 
-test('the server never calls the network or a timer for lab time', () => {
-  const src = walk(path.join(REPO_ROOT, 'server/src')).filter((f) => f.endsWith('.js') && !f.includes('model-gateway-sim') && !f.endsWith('netguard.js') && !f.endsWith('health.js') && !f.endsWith('runObservability.js') && !f.endsWith('gatewayTrace.js')); // the last two are vendored shared files, pinned byte for byte
+test('the Mock engines never call the network or a timer for lab time', () => {
+  // Real measures actual wall time with an injected clock; its server-side transport is tested against loopback fakes. Those modules never enter a Mock run.
+  const src = walk(path.join(REPO_ROOT, 'server/src')).filter((f) => f.endsWith('.js') && !f.includes('model-gateway-sim') && !f.endsWith('netguard.js') && !f.endsWith('health.js') && !f.endsWith('runObservability.js') && !f.endsWith('gatewayTrace.js') && !f.endsWith('realGateway.js') && !f.endsWith('realObservability.js')); // the shared files are vendored byte for byte
   for (const f of src) {
     const t = fs.readFileSync(f, 'utf8');
     assert.equal(/setTimeout|setInterval|Date\.now|new Date\(|Math\.random|\beval\(|new Function|node:vm/.test(t), false, path.relative(REPO_ROOT, f));

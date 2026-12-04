@@ -1,10 +1,11 @@
 // Rule 27: this lab's side of the shared run-observability panel. Pure functions around the vendored collector (runObservability.js, never edited here).
-// Mock only: every row is `simulated` (this lab's own engine computed it on the lab clock); a layer the lab never touched says so. Nothing is invented and no
-// claim is made that the product logs these decisions. Times are lab time on a fixed lab date, from integer arithmetic (the server never reads a real clock).
+// Mock rows are `simulated` (this lab's own engine computed them on the lab clock); a layer the lab never touched says so. Nothing is invented and no
+// claim is made that the product logs these decisions. Mock times use fixed lab-date arithmetic; Real records live separately in realObservability.js.
 import { createRunObservability, LAYERS } from './runObservability.js';
 
 export const MAX_EVENTS_PER_RUN = 60;
 const SERVICE = 'privilege-rate-limit-lab';
+export { buildRealRunRecord, realEvents } from './realObservability.js';
 const ID = /[^A-Za-z0-9._:@-]/g;
 const idText = (v) => String(v == null || v === '' ? '-' : v).replace(ID, '_').slice(0, 64);
 const pad = (n, w) => String(n).padStart(w, '0');
@@ -62,12 +63,14 @@ export function mockLayers(events) {
   }));
 }
 
-export async function buildRunRecord({ runId, events }) {
-  if (!events.length) return null;
+export async function buildRunRecord({ runId, events, source = 'mock' }) {
+  if (!events.length || source !== 'mock') return null;
   return createRunObservability({ clock: () => 0 }).collectRun({
     runId, startedAt: events[0].at, endedAt: events[events.length - 1].at, source: 'mock', layers: mockLayers(events),
   });
 }
+
+// Real replies are built separately in realObservability.js from actual wall-clock transport measurements. A 429 is never turned into a bucket or policy conclusion.
 
 // Where the lab's own decision lines live, passed to the panel's "where these logs live" block and said in the README.
 export const STREAMS = [

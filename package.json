@@ -3,7 +3,7 @@
   "version": "0.2.0",
   "private": true,
   "type": "module",
-  "description": "Privilege Rate Limit LAB: a refilling token bucket, an in-flight cap for LLM calls, cluster sharing through a Redis stand-in and app-wide MCP and A2A caps, all on a lab clock. Mock only; the model is the lab's own and everything beyond the 2026-11-21 release notes is UNVERIFIED.",
+  "description": "Privilege Rate Limit LAB: a refilling token bucket, an in-flight cap for LLM calls, cluster sharing through a Redis stand-in and app-wide MCP and A2A caps, all on a lab clock. The Mock model is the lab's own and UNVERIFIED; Real reports actual bounded gateway responses without claiming internal decisions.",
   "license": "MIT",
   "workspaces": [
     "server",

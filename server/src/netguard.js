@@ -9,9 +9,16 @@ let active = null;
 
 export function installNetguard(allow = []) {
   if (active) return active;
-  // The allowlist is empty: this lab has no Real mode yet, so it makes zero real outbound calls. Only loopback may be reached.
+  // The static allowlist is empty: Mock makes zero real outbound calls and only loopback may be reached. Real adds exactly one more, and only
+  // while it is on: allowWhile() takes a function that returns the one configured gateway host name (lower case) or null (Mock, not configured).
+  let dynamicHost = () => null;
   const allowed = new Set(allow.map((h) => String(h).toLowerCase()).filter(Boolean));
-  const mayLeave = (h) => isLoopbackHost(h) || allowed.has(String(h).toLowerCase());
+  const mayLeave = (h) => {
+    const name = String(h).toLowerCase();
+    if (isLoopbackHost(name) || allowed.has(name)) return true;
+    const gw = dynamicHost();
+    return typeof gw === 'string' && gw !== '' && name === gw;
+  };
   const attempts = [];
   const real = {
     connect: net.Socket.prototype.connect, lookup: dns.lookup, fetch: globalThis.fetch, send: dgram.Socket.prototype.send,
@@ -80,6 +87,8 @@ export function installNetguard(allow = []) {
   };
   active = {
     attempts,
+    // The one Real exception is dynamic, so switching back to Mock immediately removes the outbound permission.
+    allowWhile(fn) { dynamicHost = typeof fn === 'function' ? fn : () => null; },
     allow(host) { const h = String(host || '').toLowerCase(); if (h) allowed.add(h); },
     restore() {
       for (const [holder, name, orig] of savedResolvers) holder[name] = orig;

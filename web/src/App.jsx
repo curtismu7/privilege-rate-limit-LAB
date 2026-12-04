@@ -15,9 +15,11 @@ import DiagramPage from "./pages/DiagramPage.jsx";
 import ObservabilityPage from "./pages/ObservabilityPage.jsx";
 import StoriesPage from "./pages/StoriesPage.jsx";
 import UnverifiedPage from "./pages/UnverifiedPage.jsx";
+import RealLimitsPage from "./pages/RealLimitsPage.jsx";
 
 export const PAGES = [
   { id: "limits", label: "Rate limits", View: RateLimitsPage },
+  { id: "real", label: "Real gateway", View: RealLimitsPage },
   { id: "diagram", label: "Diagram", View: DiagramPage },
   { id: "observability", label: "Left behind", View: ObservabilityPage },
   { id: "stories", label: "Stories", View: StoriesPage },
@@ -26,12 +28,13 @@ export const PAGES = [
 // The Real-or-mock modal's lines (it replaces the old simulation banner). The server still sends its own `banner` in /api/info and /api/scenarios (server tests pin it); the page no longer reads it.
 export const MODE_LINES = {
   mock: "Everything here is simulated: rate limits run on a lab clock, with no gateway, Redis, LLM provider, real traffic or network call. Only what the 2026-11-21 release notes say is sourced; the rest (units, what a client receives, Redis outage behaviour) is this lab's own model and UNVERIFIED.",
-  real: "Real is one read-only look at a tenant running the 2026-11-21 release, owner-run, and it is not built yet. Everything else on this page stays this lab's own model and UNVERIFIED.",
+  real: "Real sends a bounded traffic profile to the one Privilege LLM gateway configured on the server. It records actual replies and transport failures, never Mock success. A 429 says only that a 429 was observed, not which internal limit made the decision. The 2026-11-21 release-note simulations remain UNVERIFIED; actual tenant compatibility is unverified until an owner-run live measurement.",
 };
 const PAGE_INTRO = {
   limits: "A refilling bucket, an in-flight cap, a shared limit and the app-wide caps, on a lab clock. Pick a scenario or build a run; the verdict comes first.",
   diagram: "The rate-limit path as a diagram loaded by name from diagram-studio data. Drag a box, press Simulate, then Reset.",
-  observability: "What the latest run left behind, layer by layer. Every row is simulated and tagged so.",
+  real: "Measure a small, explicit traffic profile against the configured gateway. Every row reports an actual response or a named transport error; none is a simulated success.",
+  observability: "What the latest run left behind, layer by layer. Mock rows are simulated; Real gateway replies are responses, not product logs.",
   stories: "Seven beats, one per scenario, with the words to say.",
   unverified: "What the release notes say, what the lab only models, and one question the lab does not answer.",
 };

@@ -4,9 +4,9 @@ import { Card, Chip, Loading } from "../components/Bits.jsx";
 import { getObservability } from "../api";
 import { visible } from "../safeText";
 
-// Rule 27: what the latest run in this workspace left behind. Every row is simulated (this lab's own engine computed it) and tagged so; a layer the lab never
-// touched says "not logged". The only real log the lab writes is one stdout line per decision, with no token in it.
-export default function ObservabilityPage({ forgetCount = 0 }) {
+// Rule 27: what the latest run in this workspace left behind. Mock rows are simulated; Real response rows are gateway replies, not product logs.
+// An untouched layer says "not logged". The lab writes one stdout line per decision, with no token in it.
+export default function ObservabilityPage({ lab, forgetCount = 0 }) {
   const [data, setData] = useState(null);
   const [error, setError] = useState(null);
   const load = useCallback(async () => {
@@ -18,7 +18,7 @@ export default function ObservabilityPage({ forgetCount = 0 }) {
   return (
     <div className="stack">
       <Card kicker="What this run left behind" title="The log and audit rows of the latest run, by layer" testId="obs-intro">
-        <p>These rows were computed by this lab's own mock on the lab clock, so every one is tagged <Chip state="info">simulated</Chip>. Where the product logs a rate-limit decision is not in the release notes, so the lab claims nothing about it; a layer it never touched says <em>not logged</em>. Times are lab time on a fixed lab date, not today.</p>
+        <p>Mock rows were computed by this lab's own engine on the lab clock and are tagged <Chip state="info">simulated</Chip>. Real response rows are tagged <Chip state="info">response</Chip>: they are received gateway replies, not product logs or internal decisions. Named local outcomes say when no gateway reply was received. Untouched layers say <em>not logged</em>.</p>
         <p className="muted">The lab itself writes one stdout line per decision (actor and outcome, never a token). In Docker that is the container's stdout; a collector can ship it to a SIEM, and this lab configures none.</p>
         <div className="seg"><button type="button" className="primary" onClick={load} data-testid="obs-refresh">Refresh</button></div>
       </Card>
@@ -38,7 +38,7 @@ export default function ObservabilityPage({ forgetCount = 0 }) {
         <>
           <p className="muted" data-testid="obs-run">Run {visible(data.run.runId)}: {visible(data.run.kind)} {visible(data.run.id)}</p>
           {data.run.truncated && <p className="field-error" role="status" data-testid="obs-truncated">Showing {data.run.shown} of {data.run.decisions} rows (the first served call and every refusal of this run). The engine keeps the first 50 refusals of each run and this page lists at most 60 rows, so the rest are not shown, and the absence of a row is not proof that nothing happened.</p>}
-          <RunObservability record={data.record} source="mock" streams={data.streams} title="What each layer logged for this run" />
+          <RunObservability record={data.record} source={lab.source === "real" ? "real" : "mock"} streams={data.streams} title="Evidence each layer left for this run" />
         </>
       )}
     </div>

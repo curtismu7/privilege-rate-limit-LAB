@@ -202,7 +202,7 @@ test('rule 19: POST /api/mode answers 409 with the plain reason the page shows, 
   const r = await post('/api/mode', { source: 'real' });
   assert.equal(r.status, 409);
   const body = await r.json();
-  assert.equal(body.error, 'real_not_available'); assert.match(body.message, /not built yet/);
+  assert.equal(body.error, 'PRL_REAL_NOT_AVAILABLE'); assert.match(body.message, /PRL_LLM_GATEWAY_URL/);
   const info = await (await get('/api/info')).json();
   assert.equal(info.realAvailable, false); assert.equal(info.realReason, body.message); assert.equal(info.source, 'mock');
 });

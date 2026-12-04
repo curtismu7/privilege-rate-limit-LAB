@@ -27,6 +27,8 @@ export const postScenario = (id) => call("POST", `/api/scenario/${encodeURICompo
 export const postRun = (engine, config, profile, { record = true } = {}) => call("POST", record ? "/api/run" : "/api/run?record=0", { engine, config, profile }).then((r) => (record ? ran(r) : r));
 // Reset is the server dropping this workspace on purpose: the call is sent without the claim (so it is not answered "forgotten"), and the claim is only given up
 // once the reset really succeeded.
+export const postRealRun = (profile) => call("POST", "/api/real/run", { profile }).then(ran);
+export const postRealStop = () => call("POST", "/api/real/stop", {});
 export const postReset = async () => {
   const restore = suspendWorkspaceClaim();
   const r = await call("POST", "/api/reset", {});
