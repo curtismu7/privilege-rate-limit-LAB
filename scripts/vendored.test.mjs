@@ -46,6 +46,11 @@ test('the shared FloatingDialog and diagram-kit match their pins and name the co
   }
 });
 
+test('the shared ShelfLink (web) and shelfLink.js (server) match ShelfLink.sha256 and name the commit', () => {
+  assert.match(read('web/src/components/ShelfLink.sha256').toString().split('\n')[0], /^# vendored byte for byte from curtismu7\/AI-DEMO-Standalone shared\/shelf-link and shared\/shelf-link-server at [0-9a-f]{7,40}/);
+  pinned('web/src/components/ShelfLink.sha256', (f) => (f === 'shelfLink.js' ? 'server/src/shelfLink.js' : `web/src/components/${f}`), ['ShelfLink.jsx', 'shelfLink.js']);
+});
+
 test('the shared mode-modal (ModeModal.jsx, mode-modal.css) matches mode-modal.sha256, and nothing else is in the folder', () => {
   pinned('web/src/mode-modal/mode-modal.sha256', (f) => `web/src/mode-modal/${f}`, ['ModeModal.jsx', 'mode-modal.css']);
   assert.deepEqual(fs.readdirSync(new URL('web/src/mode-modal/', root)).sort(), ['ModeModal.jsx', 'mode-modal.css', 'mode-modal.sha256']);

@@ -20,6 +20,8 @@ services:
       PRL_LLM_MODEL: ${PRL_LLM_MODEL:-}
       CUSTOMER_CONFIG: ${CUSTOMER_CONFIG:-/run/config/customer.config.json}
       LAB_ALLOWED_HOSTS: ${LAB_ALLOWED_HOSTS:-local.ping-devops.com,privilege-rate-limit-lab.local.ping-devops.com}
+      # The header's Shelf link (GET /api/shelf). A container cannot read ~/Development/.env.
+      SHELF_URL: ${SHELF_URL:-https://local.ping-devops.com:8443/demo-shelf}
     volumes:
       - ./config:/run/config:ro
     read_only: true
