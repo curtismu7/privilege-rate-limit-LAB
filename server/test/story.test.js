@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { REPO_ROOT } from '../src/pin.js';
+import { AIRLINE, findRetiredNames } from '../src/brand/airlineBrand.js';
 import { DEFAULT_CAST, DEFAULT_VERTICAL, VERTICALS, fill, fillDeep, loadCast, unfilled, verticalFrom } from '../src/cast.js';
 import { BEATS, PAGE_TALK, TALK_TRACK } from '../src/data.js';
 import { buildLimits, buildStory, rawStory, renderTalkTrackMarkdown } from '../src/story.js';
@@ -13,7 +14,7 @@ import { scanHosts, scanKeys } from '../src/safety.js';
 
 test('four vertical packs (airlines first, the default), and they define the same tokens', () => {
   assert.deepEqual(Object.keys(VERTICALS), ['airlines', 'finance', 'health', 'retail']);
-  assert.equal(DEFAULT_VERTICAL, 'airlines'); assert.equal(DEFAULT_CAST.castBrand, 'AirGuard Airlines');
+  assert.equal(DEFAULT_VERTICAL, 'airlines'); assert.equal(DEFAULT_CAST.castBrand, AIRLINE.name);
   const keys = Object.keys(DEFAULT_CAST).sort();
   for (const [v, cast] of Object.entries(VERTICALS)) assert.deepEqual(Object.keys(cast).sort(), keys, v);
 });
@@ -95,7 +96,7 @@ test('nothing the lab shows claims that a rate-limit refusal does or does not tr
 test('a customer.config brand reaches every brand-bearing string: no other company name is left in the intro, the beats, the talk track or the labels, in any vertical', () => {
   const dir = fs.mkdtempSync(path.join(process.env.TMPDIR || '/tmp', 'prl-brand-'));
   const f = path.join(dir, 'c.json'); fs.writeFileSync(f, JSON.stringify({ cast: { brand: 'Acme Test Co' } }));
-  const others = ['Fabrikam', 'Contoso', 'Northwind', 'AirGuard', 'Meridian Air'];
+  const others = ['Fabrikam', 'Contoso', 'Northwind', AIRLINE.shortName, 'AirGuard', 'Meridian Air'];
   for (const v of Object.keys(VERTICALS)) {
     const cast = loadCast(f, v);
     assert.equal(cast.castBrand, 'Acme Test Co');
@@ -114,15 +115,20 @@ test('a customer.config brand reaches every brand-bearing string: no other compa
 // generated files and the doctor), and the three older packs still render their own brand.
 const RETIRED = ['Fabrikam', 'Contoso', 'Northwind', 'Meridian Air', 'Skyline Air', 'Harbor', 'Vellum', 'Statement export', 'statement request', 'Fraud review', 'Branch hours', 'ledger'];
 
-test('the default story is AirGuard Airlines and no old brand or finance wording is in it (retired names)', () => {
+test('the default story is PingAir Airlines and no old brand or finance wording is in it (retired names)', () => {
   const s = buildStory(loadCast(undefined), undefined);
-  assert.equal(s.vertical, 'airlines'); assert.equal(s.cast.castBrand, 'AirGuard Airlines');
+  assert.equal(s.vertical, 'airlines'); assert.equal(s.cast.castBrand, AIRLINE.name);
   const text = JSON.stringify(s) + renderTalkTrackMarkdown(DEFAULT_CAST);
-  assert.ok(text.includes('AirGuard Airlines') && text.includes('Fare quote agent'));
+  assert.ok(text.includes(AIRLINE.name) && text.includes('Fare quote agent'));
+  // the full name first, the short name on the labels after it
+  assert.ok(s.intro.startsWith(`${AIRLINE.name} puts ${AIRLINE.shortName} passenger chat key (`), s.intro);
+  assert.equal(s.cast.castMcpApp, `${AIRLINE.shortName} itinerary tools (MCP app)`);
   for (const name of RETIRED) assert.ok(!text.includes(name), `retired name in the airline run: ${name}`);
+  assert.deepEqual(findRetiredNames(text), [], 'a retired airline name is in the airline run');
   for (const file of ['content-pack.json', 'docs/talk-track.md', 'customer.config.example.json']) {
     const t = fs.readFileSync(path.join(REPO_ROOT, file), 'utf8');
     for (const name of RETIRED) assert.ok(!t.includes(name), `${file}: ${name}`);
+    assert.deepEqual(findRetiredNames(t), [], `${file}: a retired airline name`);
   }
 });
 
@@ -130,6 +136,6 @@ test('the older packs still render their own brand, and a saved finance choice k
   for (const [v, brand] of [['finance', 'Fabrikam Bank'], ['health', 'Contoso Health'], ['retail', 'Northwind Retail']]) {
     assert.equal(verticalFrom(v), v);
     const text = JSON.stringify(buildStory(VERTICALS[v], v));
-    assert.ok(text.includes(brand), v); assert.ok(!text.includes('AirGuard'), `${v}: the airline brand leaked`);
+    assert.ok(text.includes(brand), v); assert.ok(!text.includes(AIRLINE.shortName), `${v}: the airline brand leaked`);
   }
 });

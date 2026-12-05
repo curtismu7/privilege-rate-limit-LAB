@@ -3,23 +3,25 @@
 // account or person, and no host. customer.config.json (optional, git-ignored) may override only the brand.
 // The cast names are LABELS on this page. The engines always use the plain ids agent-a, agent-b and agent-c; no cast name is a Privilege object name.
 import fs from 'node:fs';
+import { AIRLINE } from './brand/airlineBrand.js';
 
 const TOKEN = /\{\{(\w+)\}\}/g;
 const MAX_CAST = 40;
 
 // Every string that carries a company name is built from the ONE brand, so a customer.config brand override reaches all of them (the key, the MCP app, the A2A
 // app). The pack parts below are generic nouns; nothing in them names a company. The agents' labels are roles, not brands.
-const pack = (o, brand = o.brand) => ({
+// A pack may name a short form of its brand (`short`) for the labels after the first mention; an override brand is used everywhere.
+const pack = (o, brand = o.brand, label = brand === o.brand && o.short ? o.short : brand) => ({
   castBrand: brand,
   castAgentA: o.agentA, castAgentB: o.agentB, castAgentC: o.agentC,
-  castLlmKey: `${brand} ${o.llmKey}`, castLlmUse: o.llmUse,
-  castMcpApp: `${brand} ${o.mcpApp} (MCP app)`, castA2aApp: `${brand} ${o.a2aApp} (A2A app)`,
+  castLlmKey: `${label} ${o.llmKey}`, castLlmUse: o.llmUse,
+  castMcpApp: `${label} ${o.mcpApp} (MCP app)`, castA2aApp: `${label} ${o.a2aApp} (A2A app)`,
   castBurstWhy: o.burstWhy, castSlowWhy: o.slowWhy,
 });
 
 const PARAMS = {
   airlines: {
-    brand: 'AirGuard Airlines', agentA: 'Fare quote agent', agentB: 'Rebooking agent', agentC: 'Flight status agent',
+    brand: AIRLINE.name, short: AIRLINE.shortName, agentA: 'Fare quote agent', agentB: 'Rebooking agent', agentC: 'Flight status agent',
     llmKey: 'passenger chat key', llmUse: 'passenger chat', mcpApp: 'itinerary tools', a2aApp: 'rebooking desk',
     burstWhy: 'A fare sale sends every traveller to the assistant for a fare quote in the same second', slowWhy: 'A long rebooking answer keeps the call open for seconds',
   },

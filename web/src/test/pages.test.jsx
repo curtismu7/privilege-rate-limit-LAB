@@ -4,6 +4,7 @@ import { jsonResponse } from "./harness.js";
 import { nav, screen, useLabHarness, waitFor, within } from "./util.jsx";
 import { buildDiagram } from "../../../server/src/diagramData.js";
 import { VERTICALS } from "../../../server/src/cast.js";
+import { AIRLINE } from "../../../server/src/brand/airlineBrand.js";
 import { assertRunObservability } from "../../../server/src/runObservability.js";
 
 const h = useLabHarness();
@@ -105,7 +106,7 @@ describe("Stories and the Limits page", () => {
     expect(within(beats).getAllByRole("listitem")).toHaveLength(7);
     expect(document.body.textContent).not.toContain("{{");
     expect(screen.getByTestId("beat-run-bucket-vs-fixed-window")).toHaveAttribute("href", "#limits/bucket-vs-fixed-window");
-    expect(screen.getByTestId("story-text")).toHaveTextContent("AirGuard Airlines");
+    expect(screen.getByTestId("story-text")).toHaveTextContent(AIRLINE.name);
   });
 
   it("Limits: what the release notes say against what the lab models, the open question has NO result and the page claims nothing about fallback", async () => {
