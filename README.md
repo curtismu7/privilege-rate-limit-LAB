@@ -42,7 +42,7 @@ Six pages, the Mock or Real modal that opens the page (shared `mode-modal`, once
 - **Real gateway**: a bounded serial, burst or concurrent measurement of the configured gateway, with actual statuses, latencies, token usage and observed selected headers.
 - **Diagram**: `rate-limit-bucket`, loaded by name from diagram-studio data (`server/diagrams/`, exported from diagram-studio-LAB branch `feat/model-gateway-diagrams`, PR #35; re-export after it merges). Movable boxes, Simulate, speed, Reset restores the positions.
 - **Left behind** (rule 27): the latest run's rows by layer through the shared `RunObservability`; Mock rows are `simulated`, Real gateway replies are `response`, and a layer the lab never touched says `not logged`.
-- **Stories**: seven beats as data with `{{cast}}` tokens and four vertical packs (airlines, finance, health, retail). The default is the fictional AirGuard Airlines (`airlines`); `customer.config.example.json` shows the brand override.
+- **Stories**: seven beats as data with `{{cast}}` tokens and four vertical packs (airlines, finance, health, retail). The default is the fictional PingAir Airlines (`airlines`, short name PingAir; the name comes from the shared brand file `server/src/brand/airlineBrand.js`); `customer.config.example.json` shows the brand override.
 - **Limits and UNVERIFIED**: what the release notes say, what the lab models, and an open-question card (no result) for "can a rate-limit refusal trigger model fallback?".
 
 ## Observability (rule 27)

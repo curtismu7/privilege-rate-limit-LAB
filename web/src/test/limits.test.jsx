@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { fireEvent } from "@testing-library/react";
 import { SCENARIOS, getPath } from "../../../server/src/scenarios.js";
+import { AIRLINE } from "../../../server/src/brand/airlineBrand.js";
 import { jsonResponse } from "./harness.js";
 import { screen, useLabHarness, userEvent, waitFor, within } from "./util.jsx";
 
@@ -20,10 +21,11 @@ describe("Rate limits page", () => {
 
   it("the default page names the customer in its intro; a non-airline pack shows its own brand", async () => {
     const user = await h.mount({ page: "limits" });
-    expect(screen.getByTestId("head-intro")).toHaveTextContent(/^AirGuard Airlines puts its LLM key, MCP app and A2A app behind a Privilege gateway\./);
+    expect(screen.getByTestId("head-intro")).toHaveTextContent(`${AIRLINE.name} puts its LLM key, MCP app and A2A app behind a Privilege gateway.`);
+    expect(screen.getByTestId("head-intro").textContent.startsWith(AIRLINE.name)).toBe(true);
     await user.selectOptions(screen.getByTestId("vertical-select"), "finance");
     await waitFor(() => expect(screen.getByTestId("head-intro")).toHaveTextContent(/^Fabrikam Bank puts its/));
-    expect(screen.getByTestId("head-intro")).not.toHaveTextContent("AirGuard");
+    expect(screen.getByTestId("head-intro")).not.toHaveTextContent(AIRLINE.shortName);
   });
 
   // The verdict on the page must equal the engine's own: PASS for a scenario whose expected results all hold, and the numbers shown are the expected ones.

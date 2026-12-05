@@ -6,6 +6,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { createApp, startHttpServer } from '../src/app.js';
 import { VERTICALS, unfilled } from '../src/cast.js';
+import { AIRLINE, findRetiredNames } from '../src/brand/airlineBrand.js';
 import { DIAGRAM_NAMES, buildDiagram, hasDiagram, loadDiagram, rawDiagram } from '../src/diagramData.js';
 import { validateDiagram } from '../src/diagramStudioValidate.js';
 import { assertTrace } from '../src/gatewayTrace.js';
@@ -315,6 +316,7 @@ test('the default airline run: every scenario run, the story and the diagram car
   const parts = [await (await get('/api/story')).text(), await (await get('/api/diagram?name=rate-limit-bucket')).text()];
   for (const sc of SCENARIOS) parts.push(await (await post(`/api/scenario/${sc.id}`, {}, ws)).text());
   const text = parts.join('\n');
-  assert.ok(text.includes('AirGuard Airlines'));
+  assert.ok(text.includes(AIRLINE.name));
   for (const name of RETIRED) assert.ok(!text.includes(name), `retired name in the airline run: ${name}`);
+  assert.deepEqual(findRetiredNames(text), [], 'a retired airline name is in the rendered airline run');
 });

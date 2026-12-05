@@ -53,7 +53,8 @@ test('the only server dependency is express, and the package says Node 26', () =
   assert.deepEqual(Object.keys(server.dependencies), ['express']);
   assert.equal(root.engines.node, '>=26');
   assert.deepEqual(root.workspaces, ['server', 'web']);
-  assert.equal(/node --test test\/\*\.test\.js$/.test(server.scripts.test), true, 'a glob, never a directory');
+  // globs, never a directory; the second runs the vendored shared brand test (its pin check)
+  assert.equal(server.scripts.test, 'node --test test/*.test.js src/brand/*.test.mjs', 'globs, never a directory');
 });
 
 test('the attribution check script passes in a git checkout', { skip: !fs.existsSync(path.join(REPO_ROOT, '.git')) }, () => {
