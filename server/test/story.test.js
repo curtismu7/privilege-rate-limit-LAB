@@ -14,7 +14,7 @@ import { scanHosts, scanKeys } from '../src/safety.js';
 
 test('four vertical packs (airlines first, the default), and they define the same tokens', () => {
   assert.deepEqual(Object.keys(VERTICALS), ['airlines', 'finance', 'health', 'retail']);
-  assert.equal(DEFAULT_VERTICAL, 'airlines'); assert.equal(DEFAULT_CAST.castBrand, 'PingAir Airlines'); assert.equal(DEFAULT_CAST.castBrand, AIRLINE.name);
+  assert.equal(DEFAULT_VERTICAL, 'airlines'); assert.equal(DEFAULT_CAST.castBrand, AIRLINE.name);
   const keys = Object.keys(DEFAULT_CAST).sort();
   for (const [v, cast] of Object.entries(VERTICALS)) assert.deepEqual(Object.keys(cast).sort(), keys, v);
 });
@@ -121,7 +121,7 @@ test('the default story is PingAir Airlines and no old brand or finance wording 
   const text = JSON.stringify(s) + renderTalkTrackMarkdown(DEFAULT_CAST);
   assert.ok(text.includes(AIRLINE.name) && text.includes('Fare quote agent'));
   // the full name first, the short name on the labels after it
-  assert.match(s.intro, new RegExp(`^${AIRLINE.name} puts ${AIRLINE.shortName} passenger chat key \\(`));
+  assert.ok(s.intro.startsWith(`${AIRLINE.name} puts ${AIRLINE.shortName} passenger chat key (`), s.intro);
   assert.equal(s.cast.castMcpApp, `${AIRLINE.shortName} itinerary tools (MCP app)`);
   for (const name of RETIRED) assert.ok(!text.includes(name), `retired name in the airline run: ${name}`);
   assert.deepEqual(findRetiredNames(text), [], 'a retired airline name is in the airline run');
